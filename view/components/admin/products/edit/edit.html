@@ -1,6 +1,7 @@
 {% if uuid is not empty %}
     {% set product = createModel('Products','products').findById(uuid) %}
 {% endif %}
+
 {% component 'system:admin.panel' %}   
     <div class="my-4 flex flex-row items-center">
         <div class="font-bold px-2">
@@ -11,6 +12,9 @@
         </div>
     </div>
     <div class="w-full">
-        {{ component('products::admin.products.edit.tab',{ uuid: product.uuid }) }}       
+        {{  component('products::admin.products.edit.tab',{ 
+                uuid: product.uuid 
+            }) 
+        }}       
     </div>
 {% endcomponent %}
