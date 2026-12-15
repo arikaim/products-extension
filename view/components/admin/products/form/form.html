@@ -4,19 +4,34 @@
 <form  
     class="form" id="product_form">  
     <input type="hidden" name="uuid" id="uuid" value="{{ uuid }}">        
-    <div class="{{ theme.form.field }}">
-        <label class="{{ theme.form.label }}">
-            {{ fields.title.label }}
-        </label>
-        <input 
-            class="{{ theme.form.input }}"
-            rule="minLength[2]"
-            type="text" 
-            name="title" 
-            id="title" 
-            {{ fields.title.placeholder|attr('placeholder') }} 
-            value="{{ product.title }}"> 
-    </div>       
+    <div class="{{ theme.form.fields }}">
+        <div class="{{ theme.form.field }}">
+            <label class="{{ theme.form.label }}">
+                {{ fields.title.label }}
+            </label>
+            <input 
+                class="{{ theme.form.input }}"
+                rule="minLength[2]"
+                type="text" 
+                name="title" 
+                id="title" 
+                {{ fields.title.placeholder|attr('placeholder') }} 
+                value="{{ product.title }}"> 
+        </div> 
+        <div class="{{ theme.form.field }}">        
+            <label class="{{ theme.form.label }}">
+                {{ fields.material.label }}
+            </label>
+            <input 
+                {{ (product.is_material == 1) ? 'checked' : '' }}
+                class="switch"                
+                type="checkbox" 
+                name="is_material" 
+                id="material"                
+                value="1"> 
+        </div>      
+    </div>
+  
     {{  component('system:form.fields.slug',{ 
             slug_source: 'title',
             label: fields.slug.label,

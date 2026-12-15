@@ -108,6 +108,7 @@ class Products extends Model
         'meta_description',
         'meta_keywords',   
         'image_id',
+        'is_material',
         'brand_id',
         'type_id',
         'user_id'
@@ -183,6 +184,25 @@ class Products extends Model
         return ($result !== false);
     }
 
+    /**
+     * Return true for materials
+     * @return bool
+     */
+    public function isMaterial(): bool
+    {
+        return (empty($this->is_material) == false);
+    }
+
+    /**
+     * Maerial query scope
+     * @param mixed $query
+     * @param int $materialType
+     */
+    public function scopeMaterialQuery($query, int $materialType = 1)
+    {
+        return $query->where('is_material','=',$materialType);
+    }
+    
     /**
      * Find product by slug, uuid
      *

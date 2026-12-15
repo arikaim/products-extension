@@ -7,6 +7,10 @@
             "label": "Title",
             "placeholder": "Enter product title"
         },
+        "material": {
+            "label": "Material",
+            "placeholder": "Materials"
+        },
         "slug": {
             "label": "Slug"
         },

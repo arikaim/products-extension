@@ -49,6 +49,8 @@ class Products extends Schema
         $table->dateCreated();
         $table->dateUpdated();
         $table->dateDeleted();
+        // new
+        $table->integer('is_material')->nullable(true)->default(0);
         // index
         $table->unique(['title','user_id']);
         $table->unique(['slug','user_id']);
@@ -62,7 +64,11 @@ class Products extends Schema
      * @return void
      */
     public function update($table) 
-    {      
+    {     
+        if ($this->hasColumn('is_material') == false) {
+            $table->integer('is_material')->nullable(true)->default(0);
+        }
+
         if ($this->hasColumn('brand_id') == false) {
             $table->relation('brand_id','brands',true); 
         }  

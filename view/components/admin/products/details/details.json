@@ -4,6 +4,7 @@
     "labels": {
         "uuid": "Uuid",
         "title": "Title",
+        "material": "Material",
         "slug": "Slug",
         "date": "Created",
         "image": "Image",

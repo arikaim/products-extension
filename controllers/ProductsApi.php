@@ -148,6 +148,7 @@ class ProductsApi extends ApiController
             'brand_id'    => $data->get('brand_id'),
             'type_id'     => $data['product_type'],       
             'title'       => $data['title'],
+            'is_material' => $data['is_material'],
             'description' => $data['description']
         ]);               
 
@@ -208,6 +209,7 @@ class ProductsApi extends ApiController
             'type_id'     => $data['product_type'],
             'title'       => $data['title'],
             'user_id'     => $userId,
+            'is_material' => $data['is_material'],
             'description' => $description
         ]);
 
